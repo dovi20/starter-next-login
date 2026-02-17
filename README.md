@@ -34,9 +34,17 @@ DATABASE_URL="postgresql://user:password@host.neon.tech/dbname?sslmode=require"
 AUTH_SECRET="generate-with-npx-auth-secret"
 ```
 
-> **Tip:** Generate `AUTH_SECRET` by running `npx auth secret`.
+> **⚠️ Important:** `AUTH_SECRET` is **required** for production. Generate it with `npx auth secret`. Without it, NextAuth will throw an error on deployment.
 
-### 3. Generate & run database migrations
+### 3. Sync the database
+
+**For prototyping** (fast, no migration files):
+
+```bash
+npm run db:push
+```
+
+**For production** (versioned migration files):
 
 ```bash
 npm run db:generate
@@ -91,14 +99,15 @@ This starter uses Auth.js v5's **split configuration** pattern:
 
 ## Scripts
 
-| Script            | Description                    |
-| ----------------- | ------------------------------ |
-| `npm run dev`     | Start development server       |
-| `npm run build`   | Build for production            |
-| `npm run start`   | Start production server         |
-| `npm run db:generate` | Generate Drizzle migrations |
-| `npm run db:migrate`  | Run migrations against Neon  |
-| `npm run db:studio`   | Open Drizzle Studio GUI      |
+| Script            | Description                                        |
+| ----------------- | -------------------------------------------------- |
+| `npm run dev`     | Start development server                           |
+| `npm run build`   | Build for production                                |
+| `npm run start`   | Start production server                             |
+| `npm run db:push` | Push schema to Neon directly (fast prototyping)     |
+| `npm run db:generate` | Generate versioned migration files             |
+| `npm run db:migrate`  | Run migration files against Neon               |
+| `npm run db:studio`   | Open Drizzle Studio GUI                        |
 
 ## Adding Shadcn/ui Components
 

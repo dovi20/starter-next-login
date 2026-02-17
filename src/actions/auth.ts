@@ -41,9 +41,10 @@ export async function signUp(
             .limit(1);
 
         if (existingUser) {
+            // Generic message to prevent User Enumeration attacks
             return {
                 success: false,
-                error: "A user with that email or username already exists",
+                error: "Could not create account. Please try again.",
             };
         }
 
